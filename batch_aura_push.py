@@ -3,9 +3,9 @@ import json
 
 # --- Neo4j connection ---
 # testing.dl32 account
-NEO4J_URI='neo4j+s://82f3e046.databases.neo4j.io'
-NEO4J_USER='neo4j'
-NEO4J_PASSWORD='NLOtmWkAHGsnvEnkrHTtA7cr6Sw9SiU87xWMpd6MbVI'
+NEO4J_URI='neo4j-uri'
+NEO4J_USER='user '
+NEO4J_PASSWORD='passowrd'
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 

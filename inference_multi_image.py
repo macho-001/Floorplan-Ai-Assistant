@@ -292,62 +292,7 @@ def process_floorplan(image_path, segmentation_model_path, detection_model_path,
     }
     return image_summary
 
-# -------- Folder batch + single JSON output --------
 
-# def process_folder_to_single_json(folder_path, segmentation_model_path, detection_model_path,
-#                                   det_conf_thres=0.3, keep_plot=True, save_visuals=True,
-#                                   output_json="combined_floorplan_summary.json"):
-#     valid_ext = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
-#     images = [f for f in os.listdir(folder_path)
-#               if os.path.splitext(f.lower())[1] in valid_ext]
-
-#     if not images:
-#         print("❌ No valid images found in folder.")
-#         return
-
-#     combined_results = {"images": []}
-#     print(f"📁 Found {len(images)} images. Starting batch inference...")
-
-#     for idx, img_name in enumerate(images, 1):
-#         img_path = os.path.join(folder_path, img_name)
-#         forced_img_id = f"img_{idx}"   # ✅ override image_id
-#         print(f"\n[{idx}/{len(images)}] Processing → {img_name} as {forced_img_id}")
-
-#         try:
-#             # We pass forced_img_id to process_floorplan
-#             image_summary = process_floorplan(
-#                 image_path=img_path,
-#                 segmentation_model_path=segmentation_model_path,
-#                 detection_model_path=detection_model_path,
-#                 det_conf_thres=det_conf_thres,
-#                 keep_plot=keep_plot,
-#                 forced_image_id=forced_img_id      # ✅ important new argument
-#             )
-
-#             # Ensure the summary has the forced ID
-#             image_summary["image_id"] = forced_img_id
-
-#             combined_results["images"].append(image_summary)
-
-#             if save_visuals:
-#                 rooms = image_summary["rooms"]
-#                 vis_path = os.path.join(folder_path, f"{forced_img_id}_preview.jpg")
-#                 try:
-#                     visualize_room_assignments(img_path, rooms, vis_path)
-#                 except Exception as e:
-#                     print("Visualization error:", e)
-
-#         except Exception as e:
-#             print(f"   ❌ Error processing {img_name}: {e}")
-
-#     # # Save combined JSON (single file)
-#     # output_path = os.path.join(folder_path, output_json)
-#     # with open(output_path, "w") as jf:
-#     #     json.dump(combined_results, jf, indent=2)
-
-#     # print(f"\n🎉 Batch inference completed!")
-#     # print(f"📄 Combined summary saved at: {output_path}")
-#     return combined_results
 
 def process_folder_to_single_json(folder_path, segmentation_model_path, detection_model_path,
                                   det_conf_thres=0.3, keep_plot=True, save_visuals=True,
@@ -398,21 +343,4 @@ def process_folder_to_single_json(folder_path, segmentation_model_path, detectio
     return combined_results
 
 
-# -------- Example usage --------
-# if __name__ == "__main__":
-#     # single image example
-#     image_path = "2_page-0007_jpg.rf.412c7fb42931ed00a2b77a2f8e8b75b3.jpg"
-#     seg_model = "best7_Yolo_IS_model.pt"
-#     det_model = "best2.pt"
-#     image_folder="images"
 
-#     # To process a single image and get the single-image summary:
-#     # single_summary = process_floorplan(image_path, seg_model, det_model, det_conf_thres=0.25)
-#     # Save single-image JSON if you want:
-#     # with open("floorplan_single_summary.json", "w") as f:
-#     #     json.dump({"images": [single_summary]}, f, indent=2)
-
-#     # To process a folder of images and produce a single combined JSON:
-#     process_folder_to_single_json(image_folder, seg_model, det_model,
-#                                   det_conf_thres=0.25, keep_plot=False, save_visuals=False)
-#     print("Done.")
