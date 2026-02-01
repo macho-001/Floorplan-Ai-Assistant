@@ -1,0 +1,9 @@
+flask
+werkzeug
+opencv-python
+numpy
+langchain-ollama
+neo4j
+ultralytics
+shapely
+
